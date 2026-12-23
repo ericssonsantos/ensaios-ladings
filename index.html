@@ -1,0 +1,1794 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAQUITEMP</title>
+    <meta
+      name="description"
+      content="Instalação e manutenção técnica de climatização, refrigeração comercial e sistemas hidráulicos em Salvador e Região Metropolitana. Orçamento rápido e atendimento emergencial."
+    />
+    <meta property="og:title" content="Clima Tech" />
+    <meta
+      property="og:description"
+      content="Técnicos certificados, peças originais e garantia formal em Salvador e Região Metropolitana. Solicite orçamento ou abra um chamado urgente."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Plus Jakarta Sans (Display) + Public Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN (standalone single-file setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                deep: '#0F3D5E',
+                navy: '#0A2940',
+                blue: '#1B5E8A',
+                orange: '#F97316',
+                orangeHover: '#EA580C',
+              },
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"Public Sans"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* Garante suavidade tipográfica, equilíbrio em títulos e respeito à acessibilidade */
+      body {
+        font-family: 'Public Sans', system-ui, sans-serif;
+        color: #0f172a;
+        background-color: #ffffff;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, h3, h4 {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        text-wrap: balance;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Transições rápidas (<= 200ms) apenas em transform e opacity */
+      .transition-fast {
+        transition-property: transform, opacity, background-color, border-color, color;
+        transition-duration: 180ms;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Destaque sutil temporário ao pré-selecionar um serviço no formulário */
+      @keyframes formFocusGlow {
+        0% {
+          box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(249, 115, 22, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+        }
+      }
+
+      .form-highlight {
+        animation: formFocusGlow 0.9s ease-out;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .transition-fast,
+        .form-highlight {
+          transition: none;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-slate-900 antialiased selection:bg-brand-orange/20 selection:text-brand-deep">
+    <!-- =====================================================================
+         HEADER FIXO (3 zonas limpas: Logo | Navegação | CTA Principal)
+    ====================================================================== -->
+    <header
+      id="main-header"
+      class="fixed top-0 inset-x-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/80"
+    >
+      <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
+        <!-- Zona 1: Brand Wordmark (linha única, sem subtítulo/badges) -->
+        <a
+          href="#inicio"
+          class="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-brand-deep whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-md py-1"
+        >
+          <span class="w-8 h-8 rounded-lg bg-brand-deep text-white inline-flex items-center justify-center shrink-0">
+            <i data-lucide="wind" class="w-4 h-4 text-brand-orange"></i>
+          </span>
+          <span>Clima Tech</span>
+        </a>
+
+        <!-- Zona 2: Links de navegação simples (desktop) -->
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a
+            href="#inicio"
+            class="hover:text-brand-deep hover:underline underline-offset-4 decoration-brand-orange/60 transition-fast whitespace-nowrap shrink-0 py-1"
+          >
+            Início
+          </a>
+          <a
+            href="#servicos"
+            class="hover:text-brand-deep hover:underline underline-offset-4 decoration-brand-orange/60 transition-fast whitespace-nowrap shrink-0 py-1"
+          >
+            Serviços
+          </a>
+          <a
+            href="#avaliacoes"
+            class="hover:text-brand-deep hover:underline underline-offset-4 decoration-brand-orange/60 transition-fast whitespace-nowrap shrink-0 py-1"
+          >
+            Avaliações
+          </a>
+          <a
+            href="#contato"
+            class="hover:text-brand-deep hover:underline underline-offset-4 decoration-brand-orange/60 transition-fast whitespace-nowrap shrink-0 py-1"
+          >
+            Contato
+          </a>
+        </nav>
+
+        <!-- Zona 3: CTA Laranja à direita + Botão Hambúrguer no mobile -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            data-open-modal="true"
+            class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-lg shadow-sm transition-fast whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-orange"
+          >
+            Solicitar Orçamento
+          </button>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu-drawer"
+            aria-label="Abrir menu de navegação"
+            class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-brand-deep hover:bg-slate-50 transition-fast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+          >
+            <i data-lucide="menu" id="mobile-menu-icon-open" class="w-5 h-5"></i>
+            <i data-lucide="x" id="mobile-menu-icon-close" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile Dropdown -->
+      <div
+        id="mobile-menu-drawer"
+        class="hidden md:hidden bg-white border-b border-slate-200 shadow-lg px-4 py-4 space-y-2"
+      >
+        <nav aria-label="Navegação mobile" class="flex flex-col space-y-1 text-base font-medium text-slate-700">
+          <a href="#inicio" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-brand-deep">
+            Início
+          </a>
+          <a href="#servicos" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-brand-deep">
+            Serviços
+          </a>
+          <a href="#avaliacoes" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-brand-deep">
+            Avaliações
+          </a>
+          <a href="#contato" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-brand-deep">
+            Contato
+          </a>
+        </nav>
+        <div class="pt-2 border-t border-slate-100">
+          <button
+            type="button"
+            data-open-modal="true"
+            class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-lg transition-fast cursor-pointer"
+          >
+            Solicitar Orçamento
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="pt-16">
+      <!-- =====================================================================
+           SEÇÃO 1 - HERO SECTION (Primeira Dobra)
+      ====================================================================== -->
+      <section
+        id="inicio"
+        class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-deep to-brand-blue text-white"
+      >
+        <!-- Textura técnica sutil em grade -->
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 opacity-[0.06] pointer-events-none"
+          style="
+            background-image: linear-gradient(to right, #ffffff 1px, transparent 1px),
+              linear-gradient(to bottom, #ffffff 1px, transparent 1px);
+            background-size: 48px 48px;
+          "
+        ></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <!-- Coluna de Texto (Esquerda) -->
+            <div class="lg:col-span-7 flex flex-col justify-center">
+              <!-- Metadados regionais limpos (sem pílulas ou caixas) -->
+              <p class="text-sm font-medium text-sky-200/90 tracking-wide mb-4">
+                Salvador e Região Metropolitana <span aria-hidden="true" class="mx-2 text-sky-400/70">·</span>
+                Climatização, Refrigeração e Hidráulica
+              </p>
+
+              <h1
+                class="font-display font-extrabold tracking-tight text-white leading-[1.08] mb-5"
+                style="font-size: clamp(2.15rem, 4vw, 3.5rem);"
+              >
+                Instalação e Manutenção Rápida, Segura e Sem Dor de Cabeça
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mb-8">
+                Atendimento técnico especializado para residências, comércios e condomínios em Salvador, Lauro de
+                Freitas e Camaçari. Diagnóstico com instrumentação digital, peças originais e garantia formal em
+                contrato.
+              </p>
+
+              <!-- CTAs Imediatos -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <button
+                  type="button"
+                  data-open-modal="true"
+                  class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-lg shadow-lg shadow-black/20 transition-fast whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep focus-visible:ring-brand-orange"
+                >
+                  <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                  <span>Fazer Orçamento Agora</span>
+                </button>
+
+                <a
+                  href="#orcamento"
+                  data-wa-quick="Olá! Gostaria de falar com um técnico da ClimaTech Bahia para orçamento."
+                  class="wa-direct-link inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg transition-fast whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i data-lucide="message-circle" class="w-5 h-5 text-emerald-300"></i>
+                  <span>Chamar no WhatsApp</span>
+                </a>
+              </div>
+
+              <p class="mt-4 text-xs sm:text-sm text-sky-200/80">
+                Resposta média em até 8 minutos no horário comercial <span aria-hidden="true">·</span> Visita técnica
+                com horário marcado
+              </p>
+            </div>
+
+            <!-- Coluna de Imagem (Direita) -->
+            <div class="lg:col-span-5 flex">
+              <div
+                class="relative w-full min-h-[260px] lg:h-full rounded-xl overflow-hidden border border-white/15 bg-brand-navy shadow-2xl"
+              >
+                <img
+                  src="/src/assets/images/hero_hvac_technician_1796341993683.jpg"
+                  alt="Técnico certificado da ClimaTech Bahia realizando manutenção preventiva em condensadora comercial com manômetro digital"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover object-center"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <!-- Fallback resiliente caso a imagem local não esteja disponível -->
+                <div
+                  class="hidden w-full h-full min-h-[260px] flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-brand-navy to-brand-blue"
+                >
+                  <i data-lucide="wrench" class="w-12 h-12 text-brand-orange mb-3"></i>
+                  <p class="font-display font-bold text-lg text-white">Engenharia &amp; Manutenção Técnica</p>
+                  <p class="text-sm text-sky-200 mt-1">Equipamentos certificados e equipe própria em Salvador</p>
+                </div>
+
+                <!-- Scrim medido para legibilidade da legenda inferior -->
+                <div
+                  aria-hidden="true"
+                  class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/20 to-transparent pointer-events-none"
+                ></div>
+
+                <div class="absolute bottom-0 inset-x-0 p-5 text-white">
+                  <p class="text-xs font-semibold tracking-wide text-brand-orange">Equipe Própria · CREA-BA</p>
+                  <p class="text-sm font-medium text-slate-100 mt-0.5">
+                    Manutenção em sistemas Split, VRF, câmaras frias e redes hidráulicas
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Faixa de Prova / Indicadores (4 colunas abaixo do split, sem caixas flutuantes) -->
+          <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold font-display text-white tabular-nums">4.9 / 5</p>
+              <p class="text-xs sm:text-sm text-sky-200/85 mt-1">Nota média verificada no Google (312 avaliações)</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold font-display text-white tabular-nums">Até 2h</p>
+              <p class="text-xs sm:text-sm text-sky-200/85 mt-1">Deslocamento em chamados emergenciais</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold font-display text-white tabular-nums">12 meses</p>
+              <p class="text-xs sm:text-sm text-sky-200/85 mt-1">Garantia formal em instalações e reparos</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold font-display text-white tabular-nums">+3.400</p>
+              <p class="text-xs sm:text-sm text-sky-200/85 mt-1">Atendimentos concluídos em Salvador e RMS</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SEÇÃO 2 - ATENDIMENTO EMERGENCIAL / DIFERENCIAIS (Lacuna de Confiança)
+      ====================================================================== -->
+      <section id="diferenciais" class="bg-white py-16 sm:py-20 lg:py-24 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+            <!-- Texto e diferenciais à esquerda -->
+            <div class="lg:col-span-6 flex flex-col justify-center">
+              <p class="text-sm font-semibold text-brand-orange tracking-wide mb-2">
+                Plantão Técnico e Diagnóstico Preciso
+              </p>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep tracking-tight leading-tight mb-4">
+                Seu equipamento parou? Resolvemos com agilidade e transparência
+              </h2>
+              <p class="text-base text-slate-600 leading-relaxed mb-8">
+                Sabemos o prejuízo que um sistema de climatização inoperante ou um vazamento hidráulico causa na sua
+                empresa ou residência. Nossa equipe chega equipada para identificar a causa raiz na primeira visita, sem
+                trocas desnecessárias de peças.
+              </p>
+
+              <!-- Lista limpa de diferenciais (sem bordas grossas laterais) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                <div class="flex items-start gap-3.5">
+                  <span class="w-10 h-10 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0">
+                    <i data-lucide="gauge" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-base">Diagnóstico Ágil</h3>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                      Manômetros digitais, geofone e termografia para laudo exato em minutos.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-10 h-10 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-base">Peças Originais e NF</h3>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                      Componentes homologados pelos fabricantes e emissão de Nota Fiscal.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-10 h-10 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-base">Garantia em Contrato</h3>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                      Cobertura de 90 dias a 12 meses registrada na Ordem de Serviço digital.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3.5">
+                  <span class="w-10 h-10 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-base">Ambiente Protegido</h3>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                      Uso obrigatório de propés, lona coletora e limpeza completa pós-serviço.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  data-open-modal="true"
+                  data-preset-urgency="Urgente"
+                  data-preset-service="Reparo e Emergência 24h"
+                  class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-lg shadow-sm transition-fast whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-orange"
+                >
+                  <i data-lucide="siren" class="w-5 h-5"></i>
+                  <span>Abrir Chamado Urgente</span>
+                </button>
+
+                <span class="text-sm text-slate-500 tabular-nums">
+                  Plantão 24h · Chegada média em 90–120 min
+                </span>
+              </div>
+            </div>
+
+            <!-- Imagem de técnicos em ação à direita -->
+            <div class="lg:col-span-6 flex">
+              <div class="relative w-full min-h-[300px] lg:h-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                <img
+                  src="/src/assets/images/emergency_service_team_1796341994355.jpg"
+                  alt="Engenheira técnica calibrando tubulação de cobre e manômetro de pressão com precisão"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover object-center"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div
+                  class="hidden w-full h-full min-h-[300px] flex flex-col items-center justify-center p-8 text-center bg-slate-100 text-brand-deep"
+                >
+                  <i data-lucide="activity" class="w-12 h-12 text-brand-orange mb-3"></i>
+                  <p class="font-display font-bold text-lg">Instrumentação Digital &amp; Plantão 24h</p>
+                  <p class="text-sm text-slate-600 mt-1">Atendimento imediato para falhas críticas</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SEÇÃO 3 - NOSSOS SERVIÇOS (Cards brancos com ícone laranja e pré-seleção)
+      ====================================================================== -->
+      <section id="servicos" class="bg-[#F8FAFC] py-16 sm:py-20 lg:py-24 border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="max-w-2xl mx-auto text-center mb-12 sm:mb-14">
+            <p class="text-sm font-semibold text-brand-orange tracking-wide mb-2">Especialidades Técnicas</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep tracking-tight mb-4">
+              Soluções completas para climatização, refrigeração e hidráulica
+            </h2>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Selecione o serviço que você precisa abaixo para preencher o formulário automaticamente com a categoria
+              correta.
+            </p>
+          </div>
+
+          <!-- Grade responsiva de 4 cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <article
+              class="bg-white rounded-xl border border-slate-200/90 shadow-sm p-6 flex flex-col justify-between hover:border-brand-blue/40 transition-fast"
+            >
+              <div>
+                <div class="w-12 h-12 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-5">
+                  <i data-lucide="air-vent" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-brand-deep mb-2.5">01. Instalação Técnica</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                  Dimensionamento térmico e instalação de aparelhos Split, Inverter, Multi-Split, Cassete e sistemas
+                  VRF seguindo rigorosamente o manual do fabricante para preservar a garantia de fábrica.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-select-service="Instalação Técnica"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-brand-deep bg-slate-100 hover:bg-brand-orange hover:text-white rounded-lg transition-fast whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+              >
+                <span>Orçar Este Serviço</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </article>
+
+            <!-- Card 2 -->
+            <article
+              class="bg-white rounded-xl border border-slate-200/90 shadow-sm p-6 flex flex-col justify-between hover:border-brand-blue/40 transition-fast"
+            >
+              <div>
+                <div class="w-12 h-12 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-5">
+                  <i data-lucide="calendar-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-brand-deep mb-2.5">02. Manutenção Preventiva</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                  Higienização profunda com bolsa coletora, desinfecção antibacteriana, verificação de carga térmica,
+                  reaperto elétrico e contratos PMOC para empresas, clínicas e condomínios.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-select-service="Manutenção Preventiva / PMOC"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-brand-deep bg-slate-100 hover:bg-brand-orange hover:text-white rounded-lg transition-fast whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+              >
+                <span>Orçar Este Serviço</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </article>
+
+            <!-- Card 3 -->
+            <article
+              class="bg-white rounded-xl border border-slate-200/90 shadow-sm p-6 flex flex-col justify-between hover:border-brand-blue/40 transition-fast"
+            >
+              <div>
+                <div class="w-12 h-12 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-5">
+                  <i data-lucide="zap" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-brand-deep mb-2.5">03. Reparo e Emergência</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                  Correção imediata de equipamentos que não gelam, vazamento de gás refrigerante, troca de placas
+                  inverter, compressores e manutenção urgente em câmaras frigoríficas comerciais.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-select-service="Reparo e Emergência 24h"
+                data-select-urgency="Urgente"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-brand-deep bg-slate-100 hover:bg-brand-orange hover:text-white rounded-lg transition-fast whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+              >
+                <span>Orçar Este Serviço</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </article>
+
+            <!-- Card 4 -->
+            <article
+              class="bg-white rounded-xl border border-slate-200/90 shadow-sm p-6 flex flex-col justify-between hover:border-brand-blue/40 transition-fast"
+            >
+              <div>
+                <div class="w-12 h-12 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center mb-5">
+                  <i data-lucide="droplets" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-brand-deep mb-2.5">04. Manutenção Hidráulica</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                  Caça-vazamentos eletrônico sem quebra-quebra, manutenção de bombas de recalque, pressurizadores,
+                  válvulas redutoras de pressão, prumadas prediais e limpeza técnica de reservatórios.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-select-service="Manutenção Hidráulica"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-brand-deep bg-slate-100 hover:bg-brand-orange hover:text-white rounded-lg transition-fast whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+              >
+                <span>Orçar Este Serviço</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SEÇÃO 4 - FORMULÁRIO RÁPIDO DE ORÇAMENTO E ABERTURA DE CHAMADO
+      ====================================================================== -->
+      <section id="orcamento" class="bg-white py-16 sm:py-20 lg:py-24 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <!-- Coluna Explicativa à Esquerda -->
+            <div class="lg:col-span-5">
+              <p class="text-sm font-semibold text-brand-orange tracking-wide mb-2">Orçamento Sem Compromisso</p>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep tracking-tight leading-tight mb-4">
+                Solicite seu orçamento ou abra um chamado em 45 segundos
+              </h2>
+              <p class="text-base text-slate-600 leading-relaxed mb-8">
+                Preencha os dados essenciais ao lado. Nossa central de engenharia recebe seu resumo estruturado direto
+                no WhatsApp para agilizar o diagnóstico, estimar custos e confirmar o melhor horário técnico.
+              </p>
+
+              <!-- Etapas simples de atendimento -->
+              <div class="space-y-5 border-t border-slate-200 pt-6">
+                <div class="flex items-start gap-3.5">
+                  <span class="w-7 h-7 rounded-md bg-brand-deep text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                    1
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">Envio direto para a triagem técnica</h3>
+                    <p class="text-sm text-slate-600 mt-0.5">
+                      Sem filas de robô: sua descrição vai direto para um técnico especialista em Salvador.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <span class="w-7 h-7 rounded-md bg-brand-deep text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                    2
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">Estimativa transparente antes da visita</h3>
+                    <p class="text-sm text-slate-600 mt-0.5">
+                      Você conhece a faixa de investimento e as condições de garantia antes de aprovar.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <span class="w-7 h-7 rounded-md bg-brand-deep text-white text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                    3
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">Execução limpa com pagamento facilitado</h3>
+                    <p class="text-sm text-slate-600 mt-0.5">
+                      Aceitamos Pix (5% de desconto), cartões em até 6x sem juros e faturamento para CNPJ.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card do Formulário à Direita -->
+            <div class="lg:col-span-7">
+              <div
+                id="inline-form-card"
+                class="bg-[#F8FAFC] rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm transition-fast"
+              >
+                <form id="inline-quote-form" class="space-y-5" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="inline-nome" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Nome completo <span class="text-brand-orange">*</span>
+                      </label>
+                      <input
+                        id="inline-nome"
+                        name="nome"
+                        type="text"
+                        autocomplete="name"
+                        placeholder="Ex: Rodrigo Carvalho"
+                        required
+                        class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="inline-whatsapp" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        WhatsApp com DDD <span class="text-brand-orange">*</span>
+                      </label>
+                      <input
+                        id="inline-whatsapp"
+                        name="whatsapp"
+                        type="tel"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        placeholder="(71) 99999-0000"
+                        required
+                        class="phone-mask w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="inline-servico" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Tipo de Serviço <span class="text-brand-orange">*</span>
+                      </label>
+                      <select
+                        id="inline-servico"
+                        name="servico"
+                        required
+                        class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange"
+                      >
+                        <option value="Instalação Técnica">Instalação Técnica</option>
+                        <option value="Manutenção Preventiva / PMOC">Manutenção Preventiva / PMOC</option>
+                        <option value="Reparo e Emergência 24h">Reparo e Emergência 24h</option>
+                        <option value="Manutenção Hidráulica">Manutenção Hidráulica</option>
+                        <option value="Outro Serviço Técnico">Outro Serviço Técnico</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <span class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Urgência do Atendimento <span class="text-brand-orange">*</span>
+                      </span>
+                      <div class="grid grid-cols-2 gap-2 p-1 bg-slate-200/70 rounded-lg">
+                        <label class="cursor-pointer">
+                          <input
+                            type="radio"
+                            name="urgencia"
+                            value="Normal"
+                            checked
+                            class="peer sr-only"
+                          />
+                          <span
+                            class="block text-center py-2 px-2 text-xs sm:text-sm font-semibold rounded-md text-slate-700 peer-checked:bg-white peer-checked:text-brand-deep peer-checked:shadow-sm transition-fast"
+                          >
+                            Normal
+                          </span>
+                        </label>
+                        <label class="cursor-pointer">
+                          <input
+                            type="radio"
+                            name="urgencia"
+                            value="Urgente"
+                            class="peer sr-only"
+                          />
+                          <span
+                            class="block text-center py-2 px-2 text-xs sm:text-sm font-semibold rounded-md text-slate-700 peer-checked:bg-brand-orange peer-checked:text-white peer-checked:shadow-sm transition-fast"
+                          >
+                            Urgente
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="inline-descricao" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Breve Descrição do Problema ou Projeto <span class="text-brand-orange">*</span>
+                    </label>
+                    <textarea
+                      id="inline-descricao"
+                      name="descricao"
+                      rows="3"
+                      required
+                      placeholder="Ex: Split 18.000 BTUs parou de gelar no bairro da Pituba, ou vazamento próximo ao registro geral..."
+                      class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange resize-y"
+                    ></textarea>
+                  </div>
+
+                  <!-- Feedback inline de validação -->
+                  <div
+                    id="inline-form-error"
+                    role="alert"
+                    class="hidden flex items-start gap-2.5 p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm"
+                  >
+                    <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0 text-red-600"></i>
+                    <span class="error-text"></span>
+                  </div>
+
+                  <!-- Painel de confirmação pós-envio (com link direto garantido para WhatsApp) -->
+                  <div
+                    id="inline-form-success"
+                    class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm space-y-2.5"
+                  >
+                    <div class="flex items-start gap-2.5">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                      <div>
+                        <p class="font-bold">Chamado formatado com sucesso!</p>
+                        <p class="text-emerald-800 mt-0.5">
+                          Estamos encaminhando sua solicitação para o WhatsApp da ClimaTech Bahia. Se o aplicativo não
+                          abrir automaticamente, clique no botão abaixo:
+                        </p>
+                      </div>
+                    </div>
+                    <a
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="success-wa-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-fast"
+                    >
+                      <i data-lucide="external-link" class="w-4 h-4"></i>
+                      <span>Continuar no WhatsApp</span>
+                    </a>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-lg shadow-sm transition-fast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-orange"
+                  >
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span>Enviar Solicitação via WhatsApp</span>
+                  </button>
+
+                  <p class="text-xs text-slate-500 text-center">
+                    Seus dados são usados exclusivamente para o atendimento técnico. Sem spam.
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SEÇÃO 5 - AVALIAÇÕES DO GOOGLE (Prova Social)
+      ====================================================================== -->
+      <section id="avaliacoes" class="bg-[#F8FAFC] py-16 sm:py-20 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <!-- Cabeçalho com Nota Média e Selo de Verificação -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="text-sm font-semibold text-brand-orange tracking-wide mb-2">Prova Social Local</p>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep tracking-tight">
+                Quem contrata em Salvador recomenda
+              </h2>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl px-5 py-4 shadow-sm inline-flex items-center gap-4">
+              <div class="text-3xl font-extrabold font-display text-brand-deep tabular-nums">4.9</div>
+              <div>
+                <div class="flex items-center gap-1 text-amber-400" aria-label="4.9 de 5 estrelas no Google">
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                  <span class="ml-1.5 text-sm font-bold text-slate-900">no Google</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-1 flex items-center gap-1.5 tabular-nums">
+                  <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                  <span>Avaliações verificadas · 312 opiniões</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grade de 3 Cards de Depoimentos Locais -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Depoimento 1 -->
+            <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-brand-deep text-white font-display font-bold text-sm flex items-center justify-center shrink-0"
+                    >
+                      RC
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">Rafael Cerqueira</h3>
+                      <p class="text-xs text-slate-500">Clínica OdontoVida · Pituba</p>
+                    </div>
+                  </div>
+                  <span class="text-xs text-slate-400 whitespace-nowrap">há 2 semanas</span>
+                </div>
+
+                <div class="flex items-center gap-0.5 text-amber-400 mb-3" aria-label="Avaliação 5 estrelas">
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                </div>
+
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  “Nossa central de ar da recepção parou em plena quarta-feira de calor. Chegaram em menos de 2 horas,
+                  usaram propés nos consultórios, identificaram um capacitor queimado e deixaram tudo limpo e gelando.”
+                </p>
+              </div>
+            </article>
+
+            <!-- Depoimento 2 -->
+            <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-brand-blue text-white font-display font-bold text-sm flex items-center justify-center shrink-0"
+                    >
+                      MS
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">Mariana Santana</h3>
+                      <p class="text-xs text-slate-500">Síndica Profissional · Barra</p>
+                    </div>
+                  </div>
+                  <span class="text-xs text-slate-400 whitespace-nowrap">há 3 semanas</span>
+                </div>
+
+                <div class="flex items-center gap-0.5 text-amber-400 mb-3" aria-label="Avaliação 5 estrelas">
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                </div>
+
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  “Contratamos para resolver um vazamento na bomba de recalque do condomínio e hoje cuidam também do
+                  PMOC do salão de festas. Pontualidade exemplar, orçamento claro e nota fiscal sempre no prazo.”
+                </p>
+              </div>
+            </article>
+
+            <!-- Depoimento 3 -->
+            <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-slate-700 text-white font-display font-bold text-sm flex items-center justify-center shrink-0"
+                    >
+                      AP
+                    </div>
+                    <div>
+                      <h3 class="text-sm font-bold text-slate-900">André Peixoto</h3>
+                      <p class="text-xs text-slate-500">Residencial · Vilas do Atlântico</p>
+                    </div>
+                  </div>
+                  <span class="text-xs text-slate-400 whitespace-nowrap">há 1 mês</span>
+                </div>
+
+                <div class="flex items-center gap-0.5 text-amber-400 mb-3" aria-label="Avaliação 5 estrelas">
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                </div>
+
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  “Instalaram três máquinas Inverter aqui em casa com acabamento impecável na tubulação e vácuo digital
+                  na minha frente. Não deixaram poeira nem respingo de gesso no quarto. Recomendo de olhos fechados.”
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         SEÇÃO 6 - RODAPÉ (Footer azul escuro corporativo em 4 colunas)
+    ====================================================================== -->
+    <footer id="contato" class="bg-brand-navy text-slate-300 border-t border-brand-deep">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <!-- Coluna 1: Logo, descrição e CNPJ -->
+          <div class="space-y-4">
+            <a href="#inicio" class="inline-flex items-center gap-2.5 text-lg font-extrabold text-white">
+              <span class="w-8 h-8 rounded-lg bg-brand-deep text-white inline-flex items-center justify-center">
+                <i data-lucide="wind" class="w-4 h-4 text-brand-orange"></i>
+              </span>
+              <span>ClimaTech Bahia</span>
+            </a>
+            <p class="text-sm text-slate-300/90 leading-relaxed">
+              Engenharia térmica, refrigeração comercial e manutenção hidráulica com padrão técnico certificado em
+              Salvador e Região Metropolitana.
+            </p>
+            <div class="text-xs text-slate-400 space-y-1 tabular-nums">
+              <p>CNPJ: 28.491.732/0001-64</p>
+              <p>Registro CREA-BA: 094821-BA</p>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Links rápidos -->
+          <div>
+            <h3 class="text-sm font-bold text-white tracking-wide mb-4">Navegação</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <a href="#inicio" class="hover:text-white transition-fast">Início</a>
+              </li>
+              <li>
+                <a href="#diferenciais" class="hover:text-white transition-fast">Atendimento Emergencial</a>
+              </li>
+              <li>
+                <a href="#servicos" class="hover:text-white transition-fast">Nossos Serviços</a>
+              </li>
+              <li>
+                <a href="#orcamento" class="hover:text-white transition-fast">Solicitar Orçamento</a>
+              </li>
+              <li>
+                <a href="#avaliacoes" class="hover:text-white transition-fast">Avaliações no Google</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Coluna 3: Lista de serviços principais -->
+          <div>
+            <h3 class="text-sm font-bold text-white tracking-wide mb-4">Serviços Principais</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <button
+                  type="button"
+                  data-select-service="Instalação Técnica"
+                  class="text-left hover:text-white transition-fast cursor-pointer"
+                >
+                  Instalação Split, Inverter e VRF
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-select-service="Manutenção Preventiva / PMOC"
+                  class="text-left hover:text-white transition-fast cursor-pointer"
+                >
+                  Higienização e Contratos PMOC
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-select-service="Reparo e Emergência 24h"
+                  data-select-urgency="Urgente"
+                  class="text-left hover:text-white transition-fast cursor-pointer"
+                >
+                  Reparo Urgente e Câmaras Frias
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-select-service="Manutenção Hidráulica"
+                  class="text-left hover:text-white transition-fast cursor-pointer"
+                >
+                  Caça-Vazamentos e Bombas Prediais
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Coluna 4: Contato Direto e Botão de Chamada Rápida -->
+          <div class="space-y-4">
+            <h3 class="text-sm font-bold text-white tracking-wide">Contato Direto</h3>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-brand-orange shrink-0 mt-0.5"></i>
+                <span>Av. Tancredo Neves, 1632 · Caminho das Árvores, Salvador - BA</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="clock" class="w-4 h-4 text-brand-orange shrink-0 mt-0.5"></i>
+                <span>Seg a Sáb: 07h às 20h · Plantão 24h para emergências</span>
+              </li>
+              <li class="flex items-center gap-2.5 tabular-nums">
+                <i data-lucide="phone" class="w-4 h-4 text-brand-orange shrink-0"></i>
+                <a href="tel:+5571999990000" class="hover:text-white transition-fast font-semibold">
+                  (71) 99999-0000
+                </a>
+              </li>
+            </ul>
+
+            <a
+              href="#orcamento"
+              data-wa-quick="Olá! Estou no site da ClimaTech Bahia e preciso de atendimento técnico."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wa-direct-link inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 text-sm font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-lg transition-fast whitespace-nowrap"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Atendimento via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400"
+        >
+          <p>© <span id="current-year">2026</span> ClimaTech Bahia Engenharia e Manutenção Ltda. Todos os direitos reservados.</p>
+          <p>Atendimento em Salvador, Lauro de Freitas, Camaçari e Simões Filho.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL INTERATIVO DE ORÇAMENTO / CHAMADO URGENTE
+    ====================================================================== -->
+    <div
+      id="quote-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm"
+    >
+      <div
+        id="quote-modal-panel"
+        class="relative w-full max-w-lg bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"
+      >
+        <div class="bg-brand-deep text-white px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <h2 id="modal-title" class="text-lg font-extrabold font-display">Solicitar Orçamento Técnico</h2>
+            <p class="text-xs text-sky-200 mt-0.5">Envio estruturado direto para nossa equipe no WhatsApp</p>
+          </div>
+          <button
+            id="close-modal-btn"
+            type="button"
+            aria-label="Fechar janela de orçamento"
+            class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center transition-fast cursor-pointer"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="modal-quote-form" class="p-6 space-y-4" novalidate>
+          <div>
+            <label for="modal-nome" class="block text-sm font-semibold text-slate-800 mb-1">
+              Nome completo <span class="text-brand-orange">*</span>
+            </label>
+            <input
+              id="modal-nome"
+              name="nome"
+              type="text"
+              autocomplete="name"
+              placeholder="Seu nome ou nome da empresa"
+              required
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange"
+            />
+          </div>
+
+          <div>
+            <label for="modal-whatsapp" class="block text-sm font-semibold text-slate-800 mb-1">
+              WhatsApp com DDD <span class="text-brand-orange">*</span>
+            </label>
+            <input
+              id="modal-whatsapp"
+              name="whatsapp"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              placeholder="(71) 99999-0000"
+              required
+              class="phone-mask w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="modal-servico" class="block text-sm font-semibold text-slate-800 mb-1">
+                Tipo de Serviço <span class="text-brand-orange">*</span>
+              </label>
+              <select
+                id="modal-servico"
+                name="servico"
+                required
+                class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange"
+              >
+                <option value="Instalação Técnica">Instalação Técnica</option>
+                <option value="Manutenção Preventiva / PMOC">Manutenção Preventiva / PMOC</option>
+                <option value="Reparo e Emergência 24h">Reparo e Emergência 24h</option>
+                <option value="Manutenção Hidráulica">Manutenção Hidráulica</option>
+                <option value="Outro Serviço Técnico">Outro Serviço Técnico</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="block text-sm font-semibold text-slate-800 mb-1">
+                Urgência <span class="text-brand-orange">*</span>
+              </span>
+              <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-lg border border-slate-200">
+                <label class="cursor-pointer">
+                  <input type="radio" name="urgencia" value="Normal" checked class="peer sr-only" />
+                  <span
+                    class="block text-center py-2 px-2 text-xs font-semibold rounded-md text-slate-700 peer-checked:bg-white peer-checked:text-brand-deep peer-checked:shadow-sm transition-fast"
+                  >
+                    Normal
+                  </span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="urgencia" value="Urgente" class="peer sr-only" />
+                  <span
+                    class="block text-center py-2 px-2 text-xs font-semibold rounded-md text-slate-700 peer-checked:bg-brand-orange peer-checked:text-white peer-checked:shadow-sm transition-fast"
+                  >
+                    Urgente
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="modal-descricao" class="block text-sm font-semibold text-slate-800 mb-1">
+              Breve Descrição <span class="text-brand-orange">*</span>
+            </label>
+            <textarea
+              id="modal-descricao"
+              name="descricao"
+              rows="3"
+              required
+              placeholder="Informe o bairro, quantidade de equipamentos ou o problema apresentado..."
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange resize-y"
+            ></textarea>
+          </div>
+
+          <div
+            id="modal-form-error"
+            role="alert"
+            class="hidden flex items-start gap-2.5 p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm"
+          >
+            <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0 text-red-600"></i>
+            <span class="error-text"></span>
+          </div>
+
+          <div
+            id="modal-form-success"
+            class="hidden p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm space-y-2"
+          >
+            <p class="font-bold flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+              <span>Tudo pronto! Redirecionando para o WhatsApp...</span>
+            </p>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="success-wa-btn inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-fast"
+            >
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>Abrir WhatsApp Agora</span>
+            </a>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm sm:text-base font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-lg shadow-sm transition-fast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+          >
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Enviar e Falar no WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         WIDGET FLUTUANTE: ASSISTENTE VIRTUAL PRÉ-PROGRAMADO
+    ====================================================================== -->
+    <div id="virtual-assistant-widget" class="fixed bottom-4 right-4 z-50 flex flex-col items-end">
+      <!-- Janela do Chat -->
+      <div
+        id="chat-window"
+        aria-hidden="true"
+        class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-[360px] bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col"
+        style="max-height: min(520px, 76vh);"
+      >
+        <!-- Cabeçalho do Assistente -->
+        <div class="bg-brand-deep text-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-brand-orange text-white flex items-center justify-center shrink-0">
+              <i data-lucide="headphones" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold font-display leading-tight">Clima Tech</p>
+              <p class="text-xs text-emerald-300 font-medium flex items-center gap-1.5 mt-0.5">
+                <span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                <span>Online · Triagem Rápida</span>
+              </p>
+            </div>
+          </div>
+
+          <button
+            id="chat-close-btn"
+            type="button"
+            aria-label="Fechar assistente virtual"
+            class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center transition-fast cursor-pointer"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Corpo das Mensagens e Árvore de Decisão -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F8FAFC] text-sm">
+          <!-- Renderizado dinamicamente via JavaScript puro -->
+        </div>
+
+        <!-- Rodapé do Chat: Campo opcional de dúvida livre -->
+        <form id="chat-free-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+          <input
+            id="chat-free-input"
+            type="text"
+            placeholder="Digite sua dúvida para enviar ao técnico..."
+            aria-label="Digite sua dúvida"
+            class="flex-1 min-w-0 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange"
+          />
+          <button
+            type="submit"
+            aria-label="Enviar mensagem"
+            class="px-3 py-2 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white inline-flex items-center justify-center transition-fast shrink-0 cursor-pointer"
+          >
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Botão Flutuante (Launcher Azul/Laranja com indicador Online) -->
+      <button
+        id="chat-launcher-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="chat-window"
+        class="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-brand-deep hover:bg-brand-navy text-white shadow-xl border border-white/15 transition-fast cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-orange"
+      >
+        <span class="w-8 h-8 rounded-lg bg-brand-orange text-white inline-flex items-center justify-center shrink-0">
+          <i data-lucide="message-square" class="w-4 h-4"></i>
+        </span>
+        <span class="text-left leading-tight pr-1">
+          <span class="block text-xs font-bold whitespace-nowrap">Atendimento</span>
+          <span class="inline-flex items-center gap-1 text-[11px] text-emerald-300 font-medium whitespace-nowrap">
+            <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+            Online
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT PURO: ORÇAMENTO WHATSAPP, MODAL, MÁSCARA E ASSISTENTE
+    ====================================================================== -->
+    <script>
+      (function () {
+        'use strict';
+
+        /**
+         * CONFIGURAÇÃO CENTRAL DA EMPRESA
+         * Altere o número de WhatsApp abaixo (apenas DDI + DDD + Número) para produção.
+         */
+        const CONFIG = {
+          companyName: 'ClimaTech Bahia',
+          whatsappNumber: '5571999990000',
+          cityRegion: 'Salvador e Região Metropolitana',
+        };
+
+        // Inicializa os ícones Lucide
+        function refreshIcons() {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        }
+
+        // Atualiza ano no rodapé e links diretos de WhatsApp
+        document.getElementById('current-year').textContent = String(new Date().getFullYear());
+
+        function buildWhatsAppUrl(message) {
+          return 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(message);
+        }
+
+        // Vincula todos os links estáticos de WhatsApp (.wa-direct-link)
+        document.querySelectorAll('.wa-direct-link').forEach((link) => {
+          const msg =
+            link.getAttribute('data-wa-quick') ||
+            'Olá! Gostaria de solicitar um orçamento com a ' + CONFIG.companyName + '.';
+          link.setAttribute('href', buildWhatsAppUrl(msg));
+        });
+
+        /* -------------------------------------------------------------------
+           1. MENU MOBILE HAMBÚRGUER
+        ------------------------------------------------------------------- */
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-menu-drawer');
+        const iconOpen = document.getElementById('mobile-menu-icon-open');
+        const iconClose = document.getElementById('mobile-menu-icon-close');
+
+        function setMobileMenuState(isOpen) {
+          mobileToggle.setAttribute('aria-expanded', String(isOpen));
+          mobileDrawer.classList.toggle('hidden', !isOpen);
+          iconOpen.classList.toggle('hidden', isOpen);
+          iconClose.classList.toggle('hidden', !isOpen);
+        }
+
+        mobileToggle.addEventListener('click', () => {
+          const isCurrentlyOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
+          setMobileMenuState(!isCurrentlyOpen);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((item) => {
+          item.addEventListener('click', () => setMobileMenuState(false));
+        });
+
+        /* -------------------------------------------------------------------
+           2. MÁSCARA DE TELEFONE BRASILEIRO (DDD + 8 ou 9 dígitos)
+        ------------------------------------------------------------------- */
+        function formatBrazilianPhone(value) {
+          const digits = value.replace(/\D/g, '').slice(0, 11);
+          if (digits.length === 0) return '';
+          if (digits.length <= 2) return '(' + digits;
+          if (digits.length <= 6) return '(' + digits.slice(0, 2) + ') ' + digits.slice(2);
+          if (digits.length <= 10) {
+            return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 6) + '-' + digits.slice(6);
+          }
+          return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 7) + '-' + digits.slice(7);
+        }
+
+        document.querySelectorAll('.phone-mask').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            e.target.value = formatBrazilianPhone(e.target.value);
+          });
+        });
+
+        /* -------------------------------------------------------------------
+           3. MODAL DE ORÇAMENTO E PRÉ-SELEÇÃO DE SERVIÇOS
+        ------------------------------------------------------------------- */
+        const modalEl = document.getElementById('quote-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const inlineFormCard = document.getElementById('inline-form-card');
+
+        function prefillForm(formId, serviceName, urgencyValue) {
+          const form = document.getElementById(formId);
+          if (!form) return;
+
+          if (serviceName) {
+            const select = form.querySelector('select[name="servico"]');
+            if (select) {
+              const optionExists = Array.from(select.options).some((opt) => opt.value === serviceName);
+              if (optionExists) select.value = serviceName;
+            }
+          }
+
+          if (urgencyValue) {
+            const radio = form.querySelector('input[name="urgencia"][value="' + urgencyValue + '"]');
+            if (radio) radio.checked = true;
+          }
+        }
+
+        function openQuoteModal(presetService, presetUrgency) {
+          prefillForm('modal-quote-form', presetService || 'Instalação Técnica', presetUrgency || 'Normal');
+          modalEl.classList.remove('hidden');
+          modalEl.classList.add('flex');
+          document.body.classList.add('overflow-hidden');
+
+          const nomeInput = document.getElementById('modal-nome');
+          if (nomeInput) {
+            setTimeout(() => nomeInput.focus(), 60);
+          }
+        }
+
+        function closeQuoteModal() {
+          modalEl.classList.add('hidden');
+          modalEl.classList.remove('flex');
+          document.body.classList.remove('overflow-hidden');
+        }
+
+        // Botões que abrem o Modal (Header, Hero, Diferenciais)
+        document.querySelectorAll('[data-open-modal="true"]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const service = btn.getAttribute('data-preset-service') || 'Instalação Técnica';
+            const urgency = btn.getAttribute('data-preset-urgency') || 'Normal';
+            openQuoteModal(service, urgency);
+          });
+        });
+
+        closeModalBtn.addEventListener('click', closeQuoteModal);
+        modalEl.addEventListener('click', (e) => {
+          if (e.target === modalEl) closeQuoteModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+            closeQuoteModal();
+          }
+        });
+
+        // Botões dos cards de Serviço e Footer: rolam até o formulário inline e pré-selecionam o serviço
+        function selectServiceAndScroll(serviceName, urgencyValue) {
+          prefillForm('inline-quote-form', serviceName, urgencyValue || 'Normal');
+          prefillForm('modal-quote-form', serviceName, urgencyValue || 'Normal');
+
+          const orcamentoSection = document.getElementById('orcamento');
+          if (orcamentoSection) {
+            orcamentoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+
+          if (inlineFormCard) {
+            inlineFormCard.classList.remove('form-highlight');
+            void inlineFormCard.offsetWidth; // Reinicia a animação
+            inlineFormCard.classList.add('form-highlight');
+          }
+
+          setTimeout(() => {
+            const nomeField = document.getElementById('inline-nome');
+            if (nomeField) nomeField.focus({ preventScroll: true });
+          }, 420);
+        }
+
+        document.querySelectorAll('[data-select-service]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const service = btn.getAttribute('data-select-service');
+            const urgency = btn.getAttribute('data-select-urgency') || 'Normal';
+            selectServiceAndScroll(service, urgency);
+          });
+        });
+
+        /* -------------------------------------------------------------------
+           4. VALIDAÇÃO E ENVIO PARA O WHATSAPP (INLINE + MODAL)
+        ------------------------------------------------------------------- */
+        function bindQuoteForm(formId, errorBoxId, successBoxId) {
+          const form = document.getElementById(formId);
+          const errorBox = document.getElementById(errorBoxId);
+          const successBox = document.getElementById(successBoxId);
+          if (!form || !errorBox || !successBox) return;
+
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nome = (form.querySelector('[name="nome"]').value || '').trim();
+            const whatsappRaw = (form.querySelector('[name="whatsapp"]').value || '').trim();
+            const whatsappDigits = whatsappRaw.replace(/\D/g, '');
+            const servico = form.querySelector('[name="servico"]').value;
+            const urgenciaChecked = form.querySelector('input[name="urgencia"]:checked');
+            const urgencia = urgenciaChecked ? urgenciaChecked.value : 'Normal';
+            const descricao = (form.querySelector('[name="descricao"]').value || '').trim();
+
+            const errorTextEl = errorBox.querySelector('.error-text');
+            errorBox.classList.add('hidden');
+            successBox.classList.add('hidden');
+
+            // Validações objetivas
+            if (nome.length < 3) {
+              errorTextEl.textContent = 'Por favor, informe seu nome completo para identificarmos o chamado.';
+              errorBox.classList.remove('hidden');
+              form.querySelector('[name="nome"]').focus();
+              return;
+            }
+
+            if (whatsappDigits.length < 10 || whatsappDigits.length > 11) {
+              errorTextEl.textContent = 'Informe um número de WhatsApp válido com DDD (ex: (71) 99999-0000).';
+              errorBox.classList.remove('hidden');
+              form.querySelector('[name="whatsapp"]').focus();
+              return;
+            }
+
+            if (descricao.length < 8) {
+              errorTextEl.textContent = 'Descreva brevemente o problema ou serviço desejado (mínimo 8 caracteres).';
+              errorBox.classList.remove('hidden');
+              form.querySelector('[name="descricao"]').focus();
+              return;
+            }
+
+            // Mensagem estruturada para o WhatsApp
+            const urgencyLabel = urgencia === 'Urgente' ? 'URGENTE (Prioridade Máxima)' : 'Normal (Agendamento)';
+            const structuredMessage = [
+              '*NOVO PEDIDO DE ORÇAMENTO — ' + CONFIG.companyName.toUpperCase() + '*',
+              '',
+              '*Cliente:* ' + nome,
+              '*WhatsApp:* ' + whatsappRaw,
+              '*Serviço:* ' + servico,
+              '*Urgência:* ' + urgencyLabel,
+              '*Descrição:* ' + descricao,
+              '',
+              '_Enviado pelo formulário rápido do site._',
+            ].join('\n');
+
+            const waUrl = buildWhatsAppUrl(structuredMessage);
+            const directBtn = successBox.querySelector('.success-wa-btn');
+            if (directBtn) {
+              directBtn.setAttribute('href', waUrl);
+            }
+
+            successBox.classList.remove('hidden');
+            refreshIcons();
+
+            // Dispara abertura segura em nova aba via âncora HTML (evita window.open/alert)
+            const tempAnchor = document.createElement('a');
+            tempAnchor.href = waUrl;
+            tempAnchor.target = '_blank';
+            tempAnchor.rel = 'noopener noreferrer';
+            document.body.appendChild(tempAnchor);
+            tempAnchor.click();
+            document.body.removeChild(tempAnchor);
+          });
+        }
+
+        bindQuoteForm('inline-quote-form', 'inline-form-error', 'inline-form-success');
+        bindQuoteForm('modal-quote-form', 'modal-form-error', 'modal-form-success');
+
+        /* -------------------------------------------------------------------
+           5. ASSISTENTE VIRTUAL PRÉ-PROGRAMADO (Árvore de Decisão em JS Puro)
+        ------------------------------------------------------------------- */
+        const chatLauncher = document.getElementById('chat-launcher-btn');
+        const chatWindow = document.getElementById('chat-window');
+        const chatClose = document.getElementById('chat-close-btn');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatFreeForm = document.getElementById('chat-free-form');
+        const chatFreeInput = document.getElementById('chat-free-input');
+
+        let isChatOpen = false;
+        let hasInitializedChat = false;
+
+        function scrollChatToBottom() {
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function appendBotMessage(htmlContent) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'flex justify-start';
+          const bubble = document.createElement('div');
+          bubble.className =
+            'max-w-[90%] bg-white border border-slate-200 rounded-xl rounded-tl-none px-3.5 py-2.5 text-slate-800 shadow-sm space-y-2';
+          bubble.innerHTML = htmlContent;
+          wrapper.appendChild(bubble);
+          chatMessages.appendChild(wrapper);
+          refreshIcons();
+          scrollChatToBottom();
+          return bubble;
+        }
+
+        function appendUserMessage(text) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'flex justify-end';
+          const bubble = document.createElement('div');
+          bubble.className =
+            'max-w-[85%] bg-brand-deep text-white rounded-xl rounded-tr-none px-3.5 py-2.5 shadow-sm';
+          bubble.textContent = text;
+          wrapper.appendChild(bubble);
+          chatMessages.appendChild(wrapper);
+          scrollChatToBottom();
+        }
+
+        function appendQuickMenuButtons() {
+          const container = document.createElement('div');
+          container.className = 'grid grid-cols-1 gap-2 pt-1';
+
+          const options = [
+            { id: 'orcamento', label: '💰 Solicitar Orçamento' },
+            { id: 'emergencia', label: '🚨 Chamado de Emergência' },
+            { id: 'regioes', label: '📍 Regiões Atendidas e Horários' },
+            { id: 'garantia', label: '🛡️ Garantia e Formas de Pagamento' },
+          ];
+
+          options.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className =
+              'w-full text-left px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-brand-deep bg-white hover:bg-brand-orange hover:text-white border border-slate-200 hover:border-brand-orange rounded-lg shadow-sm transition-fast cursor-pointer';
+            btn.textContent = opt.label;
+            btn.addEventListener('click', () => handleDecisionOption(opt.id, opt.label));
+            container.appendChild(btn);
+          });
+
+          chatMessages.appendChild(container);
+          scrollChatToBottom();
+        }
+
+        function appendBackToMenuButton() {
+          const container = document.createElement('div');
+          container.className = 'pt-1';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-brand-deep bg-slate-200/70 hover:bg-slate-200 rounded-lg transition-fast cursor-pointer';
+          btn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>Voltar ao menu inicial</span>';
+          btn.addEventListener('click', () => {
+            appendBotMessage('<p class="font-semibold text-brand-deep">Como posso ajudar agora?</p>');
+            appendQuickMenuButtons();
+          });
+          container.appendChild(btn);
+          chatMessages.appendChild(container);
+          refreshIcons();
+          scrollChatToBottom();
+        }
+
+        function renderInitialGreeting() {
+          chatMessages.innerHTML = '';
+          appendBotMessage(
+            '<p>Olá! Sou o assistente virtual da <strong>' +
+              CONFIG.companyName +
+              '</strong>.</p><p class="text-slate-600">Escolha uma opção abaixo para agilizar seu atendimento técnico ou digite sua dúvida logo abaixo:</p>'
+          );
+          appendQuickMenuButtons();
+          hasInitializedChat = true;
+        }
+
+        function handleDecisionOption(optionId, label) {
+          appendUserMessage(label);
+
+          if (optionId === 'orcamento') {
+            const bubble = appendBotMessage(
+              '<p>Perfeito! Qual tipo de serviço você precisa orçar hoje?</p>' +
+                '<div class="grid grid-cols-1 gap-1.5 pt-1" id="chat-service-choices"></div>'
+            );
+            const choicesWrap = bubble.querySelector('#chat-service-choices');
+            const services = [
+              'Instalação Técnica',
+              'Manutenção Preventiva / PMOC',
+              'Reparo e Emergência 24h',
+              'Manutenção Hidráulica',
+            ];
+
+            services.forEach((srv) => {
+              const sBtn = document.createElement('button');
+              sBtn.type = 'button';
+              sBtn.className =
+                'w-full text-left px-3 py-2 text-xs font-semibold text-brand-deep bg-slate-50 hover:bg-brand-orange hover:text-white border border-slate-200 rounded-md transition-fast cursor-pointer';
+              sBtn.textContent = srv;
+              sBtn.addEventListener('click', () => {
+                appendUserMessage(srv);
+                const waDirect = buildWhatsAppUrl(
+                  'Olá! Vim pelo Assistente Virtual do site e preciso de orçamento para: ' + srv + '.'
+                );
+                const replyBubble = appendBotMessage(
+                  '<p>Ótima escolha! Você pode abrir o <strong>formulário rápido</strong> já com <em>' +
+                    srv +
+                    '</em> selecionado ou ir direto para o nosso WhatsApp:</p>' +
+                    '<div class="flex flex-col gap-2 pt-1">' +
+                    '<button type="button" class="chat-open-form-btn w-full px-3 py-2 text-xs font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-lg transition-fast cursor-pointer">Preencher Formulário no Site</button>' +
+                    '<a href="' +
+                    waDirect +
+                    '" target="_blank" rel="noopener noreferrer" class="w-full text-center px-3 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-fast">Ir Direto para o WhatsApp</a>' +
+                    '</div>'
+                );
+                replyBubble.querySelector('.chat-open-form-btn').addEventListener('click', () => {
+                  toggleChat(false);
+                  openQuoteModal(srv, srv === 'Reparo e Emergência 24h' ? 'Urgente' : 'Normal');
+                });
+                appendBackToMenuButton();
+              });
+              choicesWrap.appendChild(sBtn);
+            });
+
+            appendBackToMenuButton();
+          } else if (optionId === 'emergencia') {
+            const waUrgentUrl = buildWhatsAppUrl(
+              '🚨 *CHAMADO DE EMERGÊNCIA — ' +
+                CONFIG.companyName.toUpperCase() +
+                '*\nPreciso de atendimento técnico prioritário com urgência.'
+            );
+            const bubble = appendBotMessage(
+              '<p><strong>Atendimento Prioritário 24h:</strong></p>' +
+                '<p class="text-slate-600">Nosso tempo médio de chegada para emergências em Salvador e Lauro de Freitas é de <strong>90 a 120 minutos</strong>, dependendo do trânsito.</p>' +
+                '<div class="flex flex-col gap-2 pt-1">' +
+                '<a href="' +
+                waUrgentUrl +
+                '" target="_blank" rel="noopener noreferrer" class="w-full text-center px-3 py-2.5 text-xs font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-lg transition-fast">🚨 Chamar Plantão no WhatsApp Agora</a>' +
+                '<button type="button" class="chat-urgent-modal-btn w-full px-3 py-2 text-xs font-semibold text-brand-deep bg-slate-100 hover:bg-slate-200 rounded-lg transition-fast cursor-pointer">Abrir Formulário de Emergência</button>' +
+                '</div>'
+            );
+            bubble.querySelector('.chat-urgent-modal-btn').addEventListener('click', () => {
+              toggleChat(false);
+              openQuoteModal('Reparo e Emergência 24h', 'Urgente');
+            });
+            appendBackToMenuButton();
+          } else if (optionId === 'regioes') {
+            appendBotMessage(
+              '<p><strong>Área de Cobertura:</strong></p>' +
+                '<p class="text-slate-600">Atendemos toda <strong>Salvador</strong> (Pituba, Itaigara, Barra, Graça, Caminho das Árvores, Paralela, Imbuí, Orla e Centro) além de <strong>Lauro de Freitas, Vilas do Atlântico, Camaçari e Simões Filho</strong>.</p>' +
+                '<p class="text-slate-600"><strong>Horários:</strong> Seg a Sáb das 07h às 20h · Plantão 24h para chamados críticos.</p>'
+            );
+            appendBackToMenuButton();
+          } else if (optionId === 'garantia') {
+            appendBotMessage(
+              '<p><strong>Garantia Formal &amp; Pagamento:</strong></p>' +
+                '<ul class="list-disc pl-4 text-slate-600 space-y-1">' +
+                '<li><strong>Garantia:</strong> 90 dias para reparos corretivos e 12 meses para instalações técnicas com Nota Fiscal.</li>' +
+                '<li><strong>Pix:</strong> 5% de desconto na mão de obra.</li>' +
+                '<li><strong>Cartão:</strong> até 6x sem juros.</li>' +
+                '<li><strong>Empresas/Condomínios:</strong> boleto faturado após aprovação cadastral.</li>' +
+                '</ul>'
+            );
+            appendBackToMenuButton();
+          }
+        }
+
+        function toggleChat(forceState) {
+          isChatOpen = typeof forceState === 'boolean' ? forceState : !isChatOpen;
+          chatLauncher.setAttribute('aria-expanded', String(isChatOpen));
+          chatWindow.setAttribute('aria-hidden', String(!isChatOpen));
+          chatWindow.classList.toggle('hidden', !isChatOpen);
+
+          if (isChatOpen && !hasInitializedChat) {
+            renderInitialGreeting();
+          }
+          if (isChatOpen) {
+            setTimeout(() => chatFreeInput.focus(), 60);
+          }
+        }
+
+        chatLauncher.addEventListener('click', () => toggleChat());
+        chatClose.addEventListener('click', () => toggleChat(false));
+
+        // Campo livre do chat -> envia pergunta estruturada para atendente humano no WhatsApp
+        chatFreeForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const question = (chatFreeInput.value || '').trim();
+          if (!question) return;
+
+          appendUserMessage(question);
+          chatFreeInput.value = '';
+
+          const customWaUrl = buildWhatsAppUrl(
+            'Olá! Tenho uma dúvida técnica enviada pelo chat do site:\n"' + question + '"'
+          );
+
+          const replyBubble = appendBotMessage(
+            '<p>Entendi! Para lhe passar uma resposta técnica precisa sobre isso, clique abaixo para falar direto com nosso especialista no WhatsApp levando sua pergunta pronta:</p>'
+          );
+          const waAnchor = document.createElement('a');
+          waAnchor.href = customWaUrl;
+          waAnchor.target = '_blank';
+          waAnchor.rel = 'noopener noreferrer';
+          waAnchor.className =
+            'mt-1 inline-flex w-full items-center justify-center gap-2 px-3 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-fast';
+          waAnchor.innerHTML =
+            '<span>Enviar Dúvida ao Atendente</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i>';
+          replyBubble.appendChild(waAnchor);
+          refreshIcons();
+          appendBackToMenuButton();
+        });
+
+        // Primeira renderização dos ícones Lucide
+        refreshIcons();
+      })();
+    </script>
+  </body>
+</html>

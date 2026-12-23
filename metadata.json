@@ -1,0 +1,6 @@
+{
+  "name": "ClimaTech Bahia — Climatização, Refrigeração e Hidráulica",
+  "description": "Landing page de alta conversão para serviços de climatização, refrigeração comercial e manutenção hidráulica em Salvador e Região Metropolitana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
